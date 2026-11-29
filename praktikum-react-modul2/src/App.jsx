@@ -65,7 +65,7 @@ function App() {
   const tugasTersaring = daftarTugas.filter((tugas) => {
     if (filter === 'belum') return !tugas.selesai;
     if (filter === 'selesai') return tugas.selesai;
-    return true; // filter === 'semua'
+    return true; 
   });
 
   const jumlahSelesai = daftarTugas.filter((tugas) => tugas.selesai).length;
