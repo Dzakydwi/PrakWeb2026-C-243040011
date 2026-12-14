@@ -1,0 +1,30 @@
+{
+  "name": "modul-crud-supabase",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "node -e \"process.env.NEXT_TEST_WASM_DIR=require('path').resolve('node_modules/@next/swc-wasm-nodejs'); require('child_process').spawnSync(process.execPath, [require.resolve('next/dist/bin/next'), 'dev', '--webpack'], {stdio:'inherit'})\"",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@prisma/client": "^6.19.3",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@next/swc-wasm-nodejs": "^16.5.1",
+    "@tailwindcss/postcss": "^4.3.5",
+    "@tailwindcss/turbopack": "4.3.3",
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^10",
+    "eslint-config-next": "16.5.1",
+    "prisma": "^6.19.3",
+    "tailwindcss": "4.3.3",
+    "typescript": "^5"
+  }
+}
