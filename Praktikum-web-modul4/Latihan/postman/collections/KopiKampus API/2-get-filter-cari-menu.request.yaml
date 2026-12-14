@@ -1,0 +1,32 @@
+$kind: http-request
+name: 2. Cari & Filter Menu
+description: Mencari menu berdasarkan kata kunci (cari) dan kategori (Kopi, Non-Kopi, Camilan, atau Semua).
+method: GET
+url: "{{baseUrl}}/api/menu?cari=latte&kategori=Kopi"
+order: 2000
+queryParams:
+  - key: cari
+    value: latte
+    description: Kata kunci nama menu (opsional)
+  - key: kategori
+    value: Kopi
+    description: Filter kategori (Semua, Kopi, Non-Kopi, Camilan)
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code adalah 200 OK", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Semua hasil sesuai filter kategori dan kata kunci", function () {
+        const json = pm.response.json();
+        pm.expect(json.data).to.be.an("array");
+        json.data.forEach((item) => {
+          pm.expect(item.nama.toLowerCase()).to.include("latte");
+          pm.expect(item.kategori).to.eql("Kopi");
+        });
+      });

@@ -1,0 +1,6 @@
+$kind: collection
+name: KopiKampus API (Modul 4)
+description: Koleksi endpoint Route Handlers Next.js (/api/menu) untuk Latihan Modul 4 Praktikum Web.
+variables:
+  baseUrl: http://localhost:3000
+  menuId: "1"

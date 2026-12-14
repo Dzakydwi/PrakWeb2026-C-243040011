@@ -1,0 +1,22 @@
+$kind: http-request
+name: 1. Ambil Semua Menu
+description: Mengambil seluruh daftar menu kopi dan camilan dari /api/menu.
+method: GET
+url: "{{baseUrl}}/api/menu"
+order: 1000
+headers:
+  - key: Accept
+    value: application/json
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code adalah 200 OK", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Response memiliki properti total dan array data", function () {
+        const json = pm.response.json();
+        pm.expect(json).to.have.property("total");
+        pm.expect(json.data).to.be.an("array");
+      });

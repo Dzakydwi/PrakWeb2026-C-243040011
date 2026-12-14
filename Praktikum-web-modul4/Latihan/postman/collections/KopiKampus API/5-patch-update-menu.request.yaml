@@ -1,0 +1,31 @@
+$kind: http-request
+name: 5. Update Menu (PATCH)
+description: Memperbarui status ketersediaan (tersedia) dan/atau harga menu berdasarkan ID.
+method: PATCH
+url: "{{baseUrl}}/api/menu/{{menuId}}"
+order: 5000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |
+    {
+      "tersedia": false,
+      "harga": 27000
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code adalah 200 OK", function () {
+        pm.response.to.have.status(200);
+      });
+
+      pm.test("Data menu berhasil diperbarui", function () {
+        const json = pm.response.json();
+        pm.expect(json.data.tersedia).to.eql(false);
+        pm.expect(json.data.harga).to.eql(27000);
+      });

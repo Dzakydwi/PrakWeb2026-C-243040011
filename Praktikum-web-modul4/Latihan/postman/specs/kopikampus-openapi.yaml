@@ -1,0 +1,135 @@
+openapi: 3.0.3
+info:
+  title: KopiKampus API (Modul 4 Praktikum Web)
+  version: 1.0.0
+  description: Route Handlers API untuk manajemen katalog menu KopiKampus di Next.js 16.
+servers:
+  - url: http://localhost:3000
+    description: Local Next.js Dev Server
+paths:
+  /api/menu:
+    get:
+      summary: Ambil daftar menu (dengan opsi cari & filter kategori)
+      parameters:
+        - name: cari
+          in: query
+          required: false
+          schema:
+            type: string
+          example: latte
+        - name: kategori
+          in: query
+          required: false
+          schema:
+            type: string
+            enum: [Semua, Kopi, Non-Kopi, Camilan]
+          example: Kopi
+      responses:
+        '200':
+          description: Daftar menu berhasil diambil
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Menu'
+    post:
+      summary: Tambah menu baru
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuCreateInput'
+      responses:
+        '201':
+          description: Menu berhasil ditambahkan
+        '400':
+          description: Input tidak valid
+  /api/menu/{id}:
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: integer
+        example: 1
+    get:
+      summary: Ambil detail menu berdasarkan ID
+      responses:
+        '200':
+          description: Detail menu ditemukan
+        '404':
+          description: Menu tidak ditemukan
+    patch:
+      summary: Perbarui status ketersediaan atau harga menu
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MenuUpdateInput'
+      responses:
+        '200':
+          description: Data menu berhasil diperbarui
+        '400':
+          description: Format JSON tidak valid
+        '404':
+          description: Menu tidak ditemukan
+    delete:
+      summary: Hapus menu berdasarkan ID
+      responses:
+        '200':
+          description: Menu berhasil dihapus
+        '404':
+          description: Menu tidak ditemukan
+components:
+  schemas:
+    Menu:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 1
+        nama:
+          type: string
+          example: Es Kopi Susu Latte
+        kategori:
+          type: string
+          example: Kopi
+        harga:
+          type: integer
+          example: 22000
+        tersedia:
+          type: boolean
+          example: true
+    MenuCreateInput:
+      type: object
+      required:
+        - nama
+        - harga
+      properties:
+        nama:
+          type: string
+          example: Matcha Latte
+        kategori:
+          type: string
+          default: Kopi
+          example: Non-Kopi
+        harga:
+          type: number
+          example: 25000
+    MenuUpdateInput:
+      type: object
+      properties:
+        tersedia:
+          type: boolean
+          example: false
+        harga:
+          type: number
+          example: 27000

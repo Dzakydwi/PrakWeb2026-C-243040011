@@ -1,0 +1,33 @@
+$kind: http-request
+name: 3. Tambah Menu Baru
+description: Menambahkan item menu baru melalui POST /api/menu dan menyimpan ID baru ke variabel menuId.
+method: POST
+url: "{{baseUrl}}/api/menu"
+order: 3000
+headers:
+  - key: Content-Type
+    value: application/json
+  - key: Accept
+    value: application/json
+body:
+  type: json
+  content: |
+    {
+      "nama": "Matcha Latte",
+      "kategori": "Non-Kopi",
+      "harga": 25000
+    }
+scripts:
+  - type: afterResponse
+    language: text/javascript
+    code: |-
+      pm.test("Status code adalah 201 Created", function () {
+        pm.response.to.have.status(201);
+      });
+
+      pm.test("Menu baru berhasil dibuat dan menuId disimpan", function () {
+        const json = pm.response.json();
+        pm.expect(json.data).to.have.property("id");
+        pm.collectionVariables.set("menuId", String(json.data.id));
+        pm.environment.set("menuId", String(json.data.id));
+      });
